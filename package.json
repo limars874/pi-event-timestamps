@@ -1,0 +1,52 @@
+{
+  "name": "pi-event-timestamps",
+  "version": "0.1.0",
+  "description": "Persistent, context-free timestamps for selected Pi lifecycle events",
+  "type": "module",
+  "license": "MIT",
+  "author": "Richard Li",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/limars874/pi-event-timestamps.git"
+  },
+  "homepage": "https://github.com/limars874/pi-event-timestamps#readme",
+  "bugs": {
+    "url": "https://github.com/limars874/pi-event-timestamps/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "timestamp",
+    "agent-settled"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src/ test/",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.8",
+    "@earendil-works/pi-coding-agent": "0.83.0",
+    "@earendil-works/pi-tui": "0.83.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}
